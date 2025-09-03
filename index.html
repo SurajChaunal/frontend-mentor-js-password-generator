@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@100..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="./script.js"></script>
+    <title>Frontend Mentor | Password generator app</title>
+  </head>
+  <body>
+    <h1 class="overlay-message">copied</h1>
+    <main class="container">
+      <header class="header-title">Password Generator</header>
+      <section class="password-section">P4$5W0rD!</section>
+      <section class="input-section">
+        <div class="range-container">
+          <label for="length">Character length</label>
+          <p class="output-length">4</p>
+        </div>
+        <input type="range" id="length" name="length" min="1" max="15" />
+        <div>
+          <div class="checkbox checked"></div>
+          <label>include uppercase letters</label>
+        </div>
+        <div>
+          <div class="checkbox"></div>
+          <label>Include lowercase letters</label>
+        </div>
+        <div>
+          <div class="checkbox"></div>
+          <label>Include numbers</label>
+        </div>
+        <div>
+          <div class="checkbox"></div>
+          <label>Include symbols</label>
+        </div>
+        <div class="strength-container">
+          <label class="label--strength">strength</label>
+          <div class="strength__card">
+            <label class="label--status">medium</label>
+            <div class="boxes">
+              <div class="box checked" data-strength="1"></div>
+              <div class="box" data-strength="2"></div>
+              <div class="box" data-strength="3"></div>
+              <div class="box" data-strength="4"></div>
+              <div class="box" data-strength="5"></div>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn--submit">
+          Generate
+          <span class="icon--arrow"
+            ><img
+              src="./assets/images/icon-arrow-right.svg"
+              alt="right arrow icon"
+          /></span>
+        </button>
+      </section>
+    </main>
+  </body>
+</html>
