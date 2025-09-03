@@ -6,6 +6,15 @@ const inputSectionEl = document.querySelector(".input-section");
 const strengthBoxContainerEl = document.querySelector(".boxes");
 const strengthboxes = document.querySelectorAll(".box");
 const generatebtn = document.querySelector(".btn--submit");
+const copyLogoEl = document.querySelector(".logo--copy");
+const outputPasswordEl = document.querySelector(".output-password");
+
+//only used by generator function
+const uppercaseCheckbox = document.querySelector(".checkbox--uppercase");
+const lowercaseCheckbox = document.querySelector(".checkbox--lowercase");
+const numbersCheckbox = document.querySelector(".checkbox--numbers");
+const symbolsCheckbox = document.querySelector(".checkbox--symbols");
+
 // console.log(inputSectionEl);
 let strength = 1;
 // ***********  handler helpers ************ //
@@ -15,10 +24,9 @@ function resetStrength() {
 
 // *********** event handler ************ //
 function handleLengthChange(e) {
-  console.log(e.target.value);
   outputLengthEl.textContent = e.target.value;
 }
-async function copyPassword(e) {
+async function copyPassword() {
   const password = passwordSectionEl.textContent;
   console.log(password);
   await navigator.clipboard.writeText(password);
@@ -29,7 +37,6 @@ async function copyPassword(e) {
 }
 function handleCheckbox(e) {
   if (!e.target.classList.contains("checkbox")) return;
-
   e.target.classList.toggle("checked");
 }
 
@@ -43,12 +50,29 @@ function handleStrengthChange(e) {
 }
 
 function generatePassword() {
-  console.log("generating password");
+  let sampleSpace = "";
+  const lower = "abcdefghijklmnopqrstuvwxyz";
+  const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const numbers = "0123456789";
+  const symbols = "!@#$%^&*()_+[]{}<>?";
+  const length = +outputLengthEl.textContent;
+  outputPasswordEl.textContent = "";
+  if (uppercaseCheckbox.classList.contains("checked")) sampleSpace += upper;
+  if (lowercaseCheckbox.classList.contains("checked")) sampleSpace += lower;
+  if (numbersCheckbox.classList.contains("checked")) sampleSpace += numbers;
+  if (symbolsCheckbox.classList.contains("checked")) sampleSpace += symbols;
+
+  if (sampleSpace.length === 0) return;
+  let password = "";
+  for (let i = 0; i < length; i++) {
+    password += sampleSpace.at(Math.floor(Math.random() * sampleSpace.length));
+  }
+  outputPasswordEl.textContent = password;
 }
 // *********** event listeners ************ //
 
 rangeInputEl.addEventListener("input", handleLengthChange);
-passwordSectionEl.addEventListener("click", copyPassword);
+copyLogoEl.addEventListener("click", copyPassword);
 inputSectionEl.addEventListener("click", handleCheckbox);
 strengthBoxContainerEl.addEventListener("click", handleStrengthChange);
 generatebtn.addEventListener("click", generatePassword);

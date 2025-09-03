@@ -24,29 +24,37 @@
     <h1 class="overlay-message">copied</h1>
     <main class="container">
       <header class="header-title">Password Generator</header>
-      <section class="password-section">P4$5W0rD!</section>
+      <section class="password-section">
+        <p class="output-password"></p>
+        <img
+          class="logo--copy"
+          alt="copy icon logo"
+          src="./assets/images/icon-copy.svg"
+        />
+      </section>
       <section class="input-section">
         <div class="range-container">
           <label for="length">Character length</label>
           <p class="output-length">4</p>
         </div>
-        <input type="range" id="length" name="length" min="1" max="15" />
+        <input type="range" id="length" name="length" min="1" max="20" />
         <div>
-          <div class="checkbox checked"></div>
+          <div class="checkbox checkbox--uppercase checked"></div>
           <label>include uppercase letters</label>
         </div>
         <div>
-          <div class="checkbox"></div>
+          <div class="checkbox checkbox--lowercase"></div>
           <label>Include lowercase letters</label>
         </div>
         <div>
-          <div class="checkbox"></div>
+          <div class="checkbox checkbox--numbers"></div>
           <label>Include numbers</label>
         </div>
         <div>
-          <div class="checkbox"></div>
+          <div class="checkbox checkbox--symbols"></div>
           <label>Include symbols</label>
         </div>
+        <!-- <p class="error"></p> -->
         <div class="strength-container">
           <label class="label--strength">strength</label>
           <div class="strength__card">
