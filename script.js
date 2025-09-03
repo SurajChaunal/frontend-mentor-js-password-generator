@@ -8,7 +8,7 @@ const strengthboxes = document.querySelectorAll(".box");
 const generatebtn = document.querySelector(".btn--submit");
 const copyLogoEl = document.querySelector(".logo--copy");
 const outputPasswordEl = document.querySelector(".output-password");
-
+const strengthlabelEl = document.querySelector(".label--level");
 //only used by generator function
 const uppercaseCheckbox = document.querySelector(".checkbox--uppercase");
 const lowercaseCheckbox = document.querySelector(".checkbox--lowercase");
@@ -27,7 +27,7 @@ function handleLengthChange(e) {
   outputLengthEl.textContent = e.target.value;
 }
 async function copyPassword() {
-  const password = passwordSectionEl.textContent;
+  const password = outputPasswordEl.textContent;
   console.log(password);
   await navigator.clipboard.writeText(password);
   overlayEl.style.display = "block";
@@ -47,6 +47,9 @@ function handleStrengthChange(e) {
   for (let i = 0; i < strength; i++) {
     strengthboxes[i].classList.add("checked");
   }
+  if (strength <= 2) strengthlabelEl.textContent = "easy";
+  else if (strength <= 4) strengthlabelEl.textContent = "medium";
+  else if (strength === 5) strengthlabelEl.textContent = "hard";
 }
 
 function generatePassword() {

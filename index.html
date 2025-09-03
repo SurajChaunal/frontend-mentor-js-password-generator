@@ -35,30 +35,37 @@
       <section class="input-section">
         <div class="range-container">
           <label for="length">Character length</label>
-          <p class="output-length">4</p>
+          <p class="output-length">0</p>
         </div>
-        <input type="range" id="length" name="length" min="1" max="20" />
+        <input
+          type="range"
+          id="length"
+          name="length"
+          min="1"
+          max="20"
+          value="0"
+        />
         <div>
-          <div class="checkbox checkbox--uppercase checked"></div>
-          <label>include uppercase letters</label>
+          <div class="checkbox checkbox--uppercase"></div>
+          <span class="label">Include uppercase letters</span class="label">
         </div>
         <div>
           <div class="checkbox checkbox--lowercase"></div>
-          <label>Include lowercase letters</label>
+          <span class="label">Include lowercase letters</span class="label">
         </div>
         <div>
           <div class="checkbox checkbox--numbers"></div>
-          <label>Include numbers</label>
+          <span class="label">Include numbers</span class="label">
         </div>
         <div>
           <div class="checkbox checkbox--symbols"></div>
-          <label>Include symbols</label>
+          <span class="label">Include symbols</span class="label">
         </div>
         <!-- <p class="error"></p> -->
         <div class="strength-container">
           <label class="label--strength">strength</label>
           <div class="strength__card">
-            <label class="label--status">medium</label>
+            <p class="label label--level">easy</p>
             <div class="boxes">
               <div class="box checked" data-strength="1"></div>
               <div class="box" data-strength="2"></div>
